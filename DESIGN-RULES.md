@@ -640,3 +640,9 @@ sentence don't match", "reads like AI") weighed against Search Console data. **S
     subscription. Jaan confirmed dealer tools in general (rule 68), which stays true. Never write
     "factory software/diagnostics" or "the manufacturer's own software" either. This supersedes the
     per-brand software tables in README.md.
+86. **SEO limits + IndexNow (2026-11-15, from an Ahrefs audit).** Titles stay at 60 characters or
+    fewer and meta descriptions at 155 or fewer (Ahrefs flags titles over 70 and descriptions over
+    160). The homepage AutoRepair node carries `logo` (images/icon-512.png) and `contactPoint`.
+    IndexNow key file is `7a38143607cb5104ef22eb75ee5b74dd.txt` at the root (must stay deployed);
+    after each live deploy run `node indexnow.js` to submit every sitemap URL. The http://www ->
+    https://www -> apex redirect chain is Vercel's built-in HTTPS step and cannot be removed in code.
