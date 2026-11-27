@@ -9,7 +9,7 @@
 
   <!-- GA4, notice-and-opt-out: everything lives in ga-init.js (loads gtag.js unless the visitor
        turned analytics off, and shows the analytics notice). Deferred, runs before script.js. -->
-  <script src="ga-init.js?v=3" defer></script>
+  <script src="ga-init.js?v=4" defer></script>
 
   <!-- ============ PRIMARY SEO ============ -->
   <title>Mechanic &amp; Auto Repair in Scarborough | Import Auto Specialist</title>
@@ -61,13 +61,17 @@
                      images/hero-import-auto-1440.webp 1440w,
                      images/hero-import-auto.webp 1672w"
         imagesizes="100vw" media="(min-width: 641px)" fetchpriority="high">
-  <link rel="preload" as="image" href="images/hero-mobile.webp" media="(max-width: 640px)" fetchpriority="high">
+  <link rel="preload" as="image" href="images/hero-mobile-800.webp"
+        imagesrcset="images/hero-mobile-480.webp 480w,
+                     images/hero-mobile-800.webp 800w,
+                     images/hero-mobile.webp 941w"
+        imagesizes="100vw" media="(max-width: 640px)" fetchpriority="high">
 
   <!-- ============ FONTS (single request, display=swap for fast paint) ============ -->
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-var.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/barlow-condensed-700.woff2" crossorigin>
 
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=12">
 
   <!-- ================= STRUCTURED DATA: AutoRepair (LocalBusiness) ================= -->
   <script type="application/ld+json">
@@ -332,7 +336,7 @@
          The single <img> below is the ONE source of truth for the hero image path. -->
     <section class="hero" id="home">
       <div class="container hero-inner">
-        <div class="hero-copy reveal">
+        <div class="hero-copy">
           <h1 class="hero-title">Mechanic &amp; Auto Repair in Scarborough Since 2004</h1>
           <p class="hero-sub">Mechanic and auto repair in Scarborough for import and domestic vehicles, at 777 Warden Ave. We inspect your car, explain what it needs, and nothing gets done until you approve it.</p>
 
@@ -393,14 +397,19 @@
           </div>
         </div>
 
-        <div class="hero-media reveal">
+        <div class="hero-media">
           <!-- Real shop photos: a vehicle up on the two-post lift for brake service. FULL-BLEED on
                ALL viewports (object-fit:cover, CSS-only — no baked overlay). DESKTOP/TABLET (≥641px)
                = landscape; MOBILE (≤640px) = portrait. One <picture>, breakpoint-swapped to match
                the head preload links. The <img> is the sole styled element (.hero-photo). -->
           <picture>
-            <!-- MOBILE (≤640): portrait photo — unchanged. -->
-            <source media="(max-width: 640px)" srcset="images/hero-mobile.webp">
+            <!-- MOBILE (≤640): portrait photo at three widths, so a phone takes the 480 or 720 file
+                 instead of the full 941px original. Keep in sync with the mobile head preload. -->
+            <source media="(max-width: 640px)"
+                    srcset="images/hero-mobile-480.webp 480w,
+                            images/hero-mobile-800.webp 800w,
+                            images/hero-mobile.webp 941w"
+                    sizes="100vw">
             <!-- DESKTOP/TABLET (≥641): landscape shop photo at four widths. A 1440px laptop no
                  longer downloads the full 1672px/246KB original — it takes the 1440 variant, and a
                  tablet takes the 1024. Regenerate the variants with sharp if the source changes. -->
@@ -411,7 +420,7 @@
                          images/hero-import-auto.webp 1672w"
                  sizes="100vw"
                  alt="Vehicle raised on a lift at Import Auto Specialist in Scarborough"
-                 width="1672" height="941" fetchpriority="high" decoding="async">
+                 width="1672" height="941" fetchpriority="high">
           </picture>
           <!-- Dark gradient scrim (all viewports). Nested INSIDE the background layer so it can only
                dim the photo, never the copy. This is the fix for the layering bug — the copy lives
@@ -1135,6 +1144,6 @@
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m6 15 6-6 6 6"/></svg>
   </button>
 
-  <script src="script.js?v=4" defer></script>
+  <script src="script.js?v=5" defer></script>
 </body>
 </html>

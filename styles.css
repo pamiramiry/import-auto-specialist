@@ -47,6 +47,38 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Metric-matched fallbacks: system fonts resized so text takes the same width as Barlow / Inter
+   while the web fonts download. Without these, the hero text reflowed when the fonts swapped in
+   (a layout shift Lighthouse flags as CLS). size-adjust values were measured on the hero copy
+   against Arial; ascent/descent come from each font's own metrics. */
+@font-face {
+  font-family: 'Barlow Condensed Fallback';
+  font-weight: 500 700;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold');
+  size-adjust: 75.4%;
+  ascent-override: 132.6%;
+  descent-override: 26.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  font-weight: 400;
+  src: local('Arial'), local('ArialMT'), local('Roboto'), local('Roboto-Regular');
+  size-adjust: 106%;
+  ascent-override: 91.4%;
+  descent-override: 22.8%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  font-weight: 500 700;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold');
+  size-adjust: 101.4%;
+  ascent-override: 95.5%;
+  descent-override: 23.9%;
+  line-gap-override: 0%;
+}
+
 /* ---------------- Design tokens ---------------- */
 :root {
   /* Brand */
@@ -70,8 +102,8 @@
   --danger: #C0392B;
 
   /* Type */
-  --font-head: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-head: 'Barlow Condensed', 'Barlow Condensed Fallback', 'Arial Narrow', system-ui, sans-serif;
+  --font-body: 'Inter', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 
   /* Layout */
   --max-w: 1200px;
@@ -189,7 +221,8 @@ h1, h2, h3 {
 h1 { font-size: clamp(2.5rem, 5.5vw, 4rem); letter-spacing: -.025em; }
 h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); letter-spacing: -.018em; }
 h3 { font-size: clamp(1.2rem, 1.8vw, 1.4rem); letter-spacing: -.005em; }
-p { text-wrap: pretty; }
+/* No global `p { text-wrap: pretty }`: on this page it tripled layout time on phones (the main
+   cause of a slow first paint in Lighthouse). Short headings can still use text-wrap: balance. */
 
 /* ---------------- Buttons ---------------- */
 .btn {
@@ -1212,11 +1245,10 @@ section[aria-label="Customer review"] > .container { padding-left: 0; padding-ri
   .service-hero { margin-top: calc(-1 * var(--header-h) - 2px); padding-top: calc(var(--space-5) + var(--header-h) + 2px); }
 }
 
-/* Desktop only: lift the (vertically-centred) copy block up so it optically centres against the
-   nav bar and kills the dead gap under it. Left-alignment is untouched. */
-@media (min-width: 1024px) {
-  .hero-copy { transform: translateY(-64px); }
-}
+/* (A desktop `.hero-copy { transform: translateY(-64px) }` lift used to live here. It never took
+   effect on the live site: the old scroll-reveal's `transform: none` overrode it. The hero no
+   longer uses reveal (it hid the LCP image until JS ran), so the rule was removed to keep the
+   approved desktop layout exactly where it was.) */
 
 /* ---- Hero: tablet + mobile treatment (<1024px) ----
    Copy anchored LOW (not centred), VERTICAL scrim (dark bottom → transparent top) so the photo

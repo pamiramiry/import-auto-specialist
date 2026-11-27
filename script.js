@@ -94,7 +94,9 @@
         window.requestAnimationFrame(applyHeaderState);
       }
     };
-    applyHeaderState();
+    // First check waits for a frame: reading scrollY during init forced a synchronous layout
+    // of the whole page before first paint (about 0.5s on a mid-range phone).
+    onHeaderScroll();
     window.addEventListener('scroll', onHeaderScroll, { passive: true });
   }
 
@@ -292,7 +294,7 @@
     var onBackScroll = function () {
       backBtn.classList.toggle('show', window.scrollY > 600);
     };
-    onBackScroll();
+    window.requestAnimationFrame(onBackScroll);
     window.addEventListener('scroll', onBackScroll, { passive: true });
     backBtn.addEventListener('click', function () {
       window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
@@ -302,7 +304,7 @@
   /* ---------------- Mobile bar hide-on-scroll-down ---------------- */
   var mobileBar = document.getElementById('mobile-bar');
   if (mobileBar) {
-    var lastY = window.scrollY;
+    var lastY = 0;   // not window.scrollY: reading it during init forces a layout before first paint
     window.addEventListener('scroll', function () {
       var y = window.scrollY;
       if (y > lastY && y > 300) {

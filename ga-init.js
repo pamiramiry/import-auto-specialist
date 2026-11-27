@@ -41,11 +41,22 @@
       allow_google_signals: false,
       allow_ad_personalization_signals: false
     });
-    var s = document.createElement('script');
-    s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_MEASUREMENT_ID);
-    document.head.appendChild(s);
     loaded = true;
+    // gtag.js is about 180KB and around 1s of main-thread work on a phone. Fetch it only after the
+    // page has finished loading and the browser is idle, so it never delays the first paint.
+    // Calls made before then (page view, click events) wait in dataLayer and are sent when it runs.
+    var inject = function () {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_MEASUREMENT_ID);
+      document.head.appendChild(s);
+    };
+    var whenIdle = function () {
+      if ('requestIdleCallback' in window) window.requestIdleCallback(inject, { timeout: 3000 });
+      else window.setTimeout(inject, 1500);
+    };
+    if (document.readyState === 'complete') whenIdle();
+    else window.addEventListener('load', whenIdle, { once: true });
   }
 
   function clearGaCookies() {
