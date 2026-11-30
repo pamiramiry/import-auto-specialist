@@ -42,21 +42,31 @@
       allow_ad_personalization_signals: false
     });
     loaded = true;
-    // gtag.js is about 180KB and around 1s of main-thread work on a phone. Fetch it only after the
-    // page has finished loading and the browser is idle, so it never delays the first paint.
-    // Calls made before then (page view, click events) wait in dataLayer and are sent when it runs.
+    // gtag.js is about 180KB and 0.4 to 1s of main-thread work on a phone. It is fetched on the
+    // visitor's first scroll, tap or key press, or 8 seconds after the page loads if they do none of
+    // those, so it never competes with the page loading. Calls made before then (the page view,
+    // click events) wait in dataLayer and are sent as soon as it runs. Visitors who leave within
+    // 8 seconds without touching the page are not counted.
+    var injected = false;
+    var triggers = ['scroll', 'pointerdown', 'touchstart', 'keydown'];
     var inject = function () {
+      if (injected) return;
+      injected = true;
+      triggers.forEach(function (t) { window.removeEventListener(t, onFirstInput, listenOpts); });
       var s = document.createElement('script');
       s.async = true;
       s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_MEASUREMENT_ID);
       document.head.appendChild(s);
     };
-    var whenIdle = function () {
-      if ('requestIdleCallback' in window) window.requestIdleCallback(inject, { timeout: 3000 });
-      else window.setTimeout(inject, 1500);
+    var listenOpts = { passive: true, capture: true };
+    var onFirstInput = function () {
+      if ('requestIdleCallback' in window) window.requestIdleCallback(inject, { timeout: 1000 });
+      else window.setTimeout(inject, 200);
     };
-    if (document.readyState === 'complete') whenIdle();
-    else window.addEventListener('load', whenIdle, { once: true });
+    triggers.forEach(function (t) { window.addEventListener(t, onFirstInput, listenOpts); });
+    var startTimer = function () { window.setTimeout(inject, 8000); };
+    if (document.readyState === 'complete') startTimer();
+    else window.addEventListener('load', startTimer, { once: true });
   }
 
   function clearGaCookies() {
