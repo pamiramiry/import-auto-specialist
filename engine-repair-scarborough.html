@@ -59,7 +59,34 @@
       { "@type": "City", "name": "Scarborough" },
       { "@type": "City", "name": "Toronto" }
     ],
-    "provider": { "@id": "https://importautospecialist.ca/#business" }
+    "provider": {
+      "@type": "AutoRepair",
+      "@id": "https://importautospecialist.ca/#business",
+      "name": "Import Auto Specialist",
+      "url": "https://importautospecialist.ca/",
+      "image": "https://importautospecialist.ca/images/og-image.jpg",
+      "telephone": "+1-416-913-2394",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "777 Warden Ave.",
+        "addressLocality": "Scarborough",
+        "addressRegion": "ON",
+        "postalCode": "M1L 4C2",
+        "addressCountry": "CA"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "09:00",
+          "closes": "17:00"
+        }
+      ],
+      "geo": { "@type": "GeoCoordinates", "latitude": 43.724377, "longitude": -79.2847419 },
+      "hasMap": "https://www.google.com/maps/place/Import+Auto+Specialist/@43.724377,-79.2847419,17z",
+      "sameAs": ["https://www.google.com/maps?cid=11650676435894463387"]
+    }
   }
   </script>
 
