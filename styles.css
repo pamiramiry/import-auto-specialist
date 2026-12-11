@@ -108,7 +108,7 @@
   /* Layout */
   --max-w: 1200px;
   --header-h: 74px;            /* header height at rest (used for hero pull-up + mobile-menu top) */
-  --header-h-scrolled: 58px;   /* ~22% shorter once scrolled */
+  --header-h-scrolled: 74px;   /* same as --header-h: the header no longer shrinks (no layout jump) */
   --radius: 12px;
   --radius-sm: 8px;
 
@@ -288,10 +288,10 @@ h3 { font-size: clamp(1.2rem, 1.8vw, 1.4rem); letter-spacing: -.005em; }
   position: relative; z-index: 1;   /* sit ABOVE the top gradient band (.site-header::before) */
   display: flex; align-items: center; gap: 16px;
   height: var(--header-h);
-  transition: height 200ms ease-out;
 }
-/* Slightly shorter once scrolled (transitions together with the background/shadow). */
-.site-header.scrolled .header-inner { height: var(--header-h-scrolled); }
+/* The header keeps ONE height in both states. It is sticky, so it sits in the page flow: shrinking it
+   on scroll moved the whole page up mid-swipe and made Chrome correct the scroll position (a visible
+   hitch right as scrolling starts). Only the background, border and shadow change. */
 
 .logo { display: flex; align-items: center; gap: 12px; margin-right: auto; }
 .logo-mark {
@@ -1211,20 +1211,8 @@ section[aria-label="Customer review"] > .container { padding-left: 0; padding-ri
 .back-to-top.show { opacity: 1; transform: translateY(0); }
 .back-to-top:hover { background: var(--blue-dark); }
 
-/* ---------------- Reveal animation ---------------- */
-.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
-.js .reveal.in-view { opacity: 1; transform: none; }
-
-/* Gentle per-row stagger for grid children (JS observer untouched) */
-.js .glance-grid > .reveal:nth-child(3n+2),
-.js .services-grid > .reveal:nth-child(4n+2),
-.js .process-grid > .reveal:nth-child(4n+2) { transition-delay: .06s; }
-.js .glance-grid > .reveal:nth-child(3n+3),
-.js .services-grid > .reveal:nth-child(4n+3),
-.js .process-grid > .reveal:nth-child(4n+3) { transition-delay: .12s; }
-.js .glance-grid > .reveal:nth-child(3n+4),
-.js .services-grid > .reveal:nth-child(4n+4),
-.js .process-grid > .reveal:nth-child(4n+4) { transition-delay: .18s; }
+/* No scroll-reveal: fading sections in from opacity 0 showed blank white screens while
+   scrolling on phones. Content is simply there. */
 
 /* Performance: below-the-fold sections and the footer skip layout and paint until they are near
    the viewport. On load this cut layout work by about 40% on a mid-range phone. `auto` makes the
@@ -1303,7 +1291,7 @@ html:has(:target) .site-footer { content-visibility: visible; }
 }
 
 @media (max-width: 640px) {
-  :root { --header-h: 64px; --header-h-scrolled: 52px; --space-6: 64px; --space-5: 48px; }
+  :root { --header-h: 64px; --header-h-scrolled: 64px; --space-6: 64px; --space-5: 48px; }
   .container { padding: 0 22px; }   /* wider side gutters so the headline doesn't touch the edges (item 5) */
   /* Service-page heroes still use .eyebrow (the homepage hero no longer does) — keep its mobile sizing. */
   .eyebrow { font-size: .78rem; letter-spacing: .09em; padding: 5px 12px; margin-bottom: 14px; white-space: nowrap; }
@@ -1359,7 +1347,6 @@ html:has(:target) .site-footer { content-visibility: visible; }
 /* ---------------- Reduced motion ---------------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js .reveal { opacity: 1; transform: none; transition: none; }
   *, *::before, *::after {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
@@ -1369,7 +1356,6 @@ html:has(:target) .site-footer { content-visibility: visible; }
 }
 
 /* ---------------- No-JS fallback ---------------- */
-.no-js .reveal { opacity: 1; transform: none; }
 .no-js .back-to-top { display: none; }
 
 /* ---------------- Services hub (/services) ---------------- */

@@ -243,8 +243,9 @@ shared markup block + CSS class, not a JS component.
 31. **Two states (threshold 80px, updated 2026-07-30):** at rest (scroll ≤80px) transparent/blended
     with the hero, with a top gradient band for nav legibility (rule 44). Scrolled (`>80px`, class
     toggled by JS) → **SOLID** `rgba(20,23,28,.97)` (NO backdrop-filter/blur) + 1px
-    `rgba(255,255,255,.08)` bottom border + soft shadow, the top band fades to `opacity:0`, and
-    `.header-inner` height shrinks `--header-h`→`--header-h-scrolled`. All transition together over
+    `rgba(255,255,255,.08)` bottom border + soft shadow, and the top band fades to `opacity:0`.
+    The height does NOT change (changed 2026-12-10: the sticky header is in the page flow, so shrinking
+    it shifted the whole page mid-scroll). All transition together over
     **200ms ease-out**. `prefers-reduced-motion` switches states instantly.
 32. **Scroll handler is rAF-throttled** (schedule a frame, apply once per frame) — never an
     unthrottled scroll listener. `html { scroll-padding-top: calc(var(--header-h-scrolled) + 10px) }`

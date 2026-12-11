@@ -100,23 +100,6 @@
     window.addEventListener('scroll', onHeaderScroll, { passive: true });
   }
 
-  /* ---------------- Reveal on scroll ---------------- */
-  var revealEls = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && !prefersReducedMotion) {
-    var revealObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in-view');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    revealEls.forEach(function (el) { revealObserver.observe(el); });
-  } else {
-    // Fallback: show everything
-    revealEls.forEach(function (el) { el.classList.add('in-view'); });
-  }
-
   /* ---------------- Active nav highlight ---------------- */
   var navLinks = document.querySelectorAll('.nav-link');
   var sections = [];
